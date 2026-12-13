@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>按键</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #9f7e68; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+#stage { position: fixed; left: 0; top: 0; right: 0; bottom: 0; touch-action: none; overflow: hidden; cursor: grab; }
+#cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.count {
+  position: fixed; top: 12px; right: 12px; z-index: 2; pointer-events: none;
+  padding: 4px 10px; border-radius: 12px; background: rgba(18, 14, 12, .26);
+  color: rgba(255, 255, 255, .9); font-size: 12px; line-height: 16px; letter-spacing: .5px;
+}
+.count b { font-weight: 600; font-size: 13px; margin: 0 2px; font-variant-numeric: tabular-nums; }
+.hint {
+  position: fixed; left: 0; right: 0; bottom: 70px; z-index: 2; margin: 0; pointer-events: none;
+  text-align: center; font-size: 13px; letter-spacing: 1px; color: rgba(255, 255, 255, .88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55); transition: opacity .6s;
+}
+.hint.off { opacity: 0; }
+.bar { position: fixed; top: 4px; left: 6px; z-index: 2; height: 44px; display: flex; }
+.bar button {
+  height: 44px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+}
+.bar button span {
+  display: block; padding: 4px 9px; border-radius: 12px; background: rgba(18, 14, 12, .26);
+  color: rgba(255, 255, 255, .72); font-size: 12px; line-height: 16px; letter-spacing: .5px;
+  transition: background-color .25s, color .25s;
+}
+.bar button.on span { background: rgba(255, 255, 255, .88); color: #1d1a18; }
+#reset { margin-left: 6px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#reset.on { opacity: 1; pointer-events: auto; }
+#reset span { background: rgba(18, 14, 12, .2); color: rgba(255, 255, 255, .85); }
+.looks {
+  position: fixed; left: 50%; bottom: 16px; z-index: 2; width: 132px; height: 44px; margin-left: -66px;
+  display: flex; justify-content: space-between;
+}
+.looks button {
+  width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none;
+}
+.looks button i {
+  display: block; width: 11px; height: 11px; margin: 16px auto 0; border-radius: 50%; opacity: .62;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5), 0 1px 3px rgba(0, 0, 0, .35);
+  transition: opacity .25s, -webkit-transform .25s; transition: opacity .25s, transform .25s;
+}
+.looks button.on i { opacity: 1; -webkit-transform: scale(1.3); transform: scale(1.3); box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, .4); }
+.looks button.wait i { -webkit-animation: pulse .9s ease-in-out infinite; animation: pulse .9s ease-in-out infinite; }
+@-webkit-keyframes pulse { 50% { opacity: .3; } }
+@keyframes pulse { 50% { opacity: .3; } }
+/* background picker: a pill bottom right, a panel of swatches above it (outside #stage: never a press) */
+#bgBtn {
+  position: fixed; right: 6px; bottom: 16px; z-index: 3; height: 44px; margin: 0; padding: 0 2px; border: 0;
+  background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+}
+#bgBtn span {
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+  padding: 4px 10px 4px 5px; border-radius: 13px; background: rgba(18, 14, 12, .26);
+  color: rgba(255, 255, 255, .85); font-size: 12px; line-height: 16px; letter-spacing: .5px; transition: background-color .25s, color .25s;
+}
+#bgBtn i { display: block; width: 16px; height: 16px; margin-right: 6px; border-radius: 5px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .6); }
+#bgBtn.on span { background: rgba(255, 255, 255, .88); color: #1d1a18; }
+.bgs {
+  position: fixed; right: 8px; bottom: 64px; z-index: 3; width: 230px; padding: 4px 5px 5px; border-radius: 16px;
+  background: rgba(18, 14, 12, .42); visibility: hidden; opacity: 0; -webkit-transform: translateY(6px); transform: translateY(6px);
+  transition: opacity .2s, visibility 0s .2s, -webkit-transform .2s; transition: opacity .2s, visibility 0s .2s, transform .2s;
+}
+.bgs.open { visibility: visible; opacity: 1; -webkit-transform: none; transform: none; transition: opacity .2s, -webkit-transform .2s; transition: opacity .2s, transform .2s; }
+.bgs p { margin: 4px 8px 2px; font-size: 12px; line-height: 16px; letter-spacing: .5px; color: rgba(255, 255, 255, .9); }
+.bgrow { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.bgrow button {
+  width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none;
+}
+.bgrow button i {
+  display: block; width: 28px; height: 28px; margin: 8px; border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .4), 0 1px 3px rgba(0, 0, 0, .35); transition: box-shadow .2s;
+}
+.bgrow button.on i { box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, .4); }
+.bgrow button i b { display: block; width: 10px; height: 10px; margin: 9px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+.bgrow button.wait i { -webkit-animation: pulse .9s ease-in-out infinite; animation: pulse .9s ease-in-out infinite; }
+/* forms (2026-12-12): a chip per object, centred under the top bar (outside #stage: never a press) */
+.forms {
+  position: fixed; left: 0; right: 0; top: 50px; z-index: 2; height: 40px; margin: 0; padding: 0 6px;
+  text-align: center; white-space: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.forms::-webkit-scrollbar { display: none; }
+.forms button {
+  display: inline-block; vertical-align: top; height: 40px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+}
+.forms button span {
+  display: block; padding: 5px 10px; border-radius: 13px; background: rgba(18, 14, 12, .22);
+  color: rgba(255, 255, 255, .78); font-size: 12px; line-height: 16px; letter-spacing: .5px;
+  transition: background-color .25s, color .25s;
+}
+.forms button.on span { background: rgba(255, 255, 255, .9); color: #1d1a18; }
+.forms button.wait span { -webkit-animation: pulse .9s ease-in-out infinite; animation: pulse .9s ease-in-out infinite; }
+@supports (padding: env(safe-area-inset-bottom)) {
+  #bgBtn { bottom: calc(12px + env(safe-area-inset-bottom)); right: calc(6px + env(safe-area-inset-right)); }
+  .bgs { bottom: calc(60px + env(safe-area-inset-bottom)); right: calc(8px + env(safe-area-inset-right)); }
+  .looks { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .hint { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .count { top: calc(10px + env(safe-area-inset-top)); }
+  .bar { top: calc(2px + env(safe-area-inset-top)); }
+  .forms { top: calc(48px + env(safe-area-inset-top)); }
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div class="count" aria-live="polite">按了<b id="count">0</b>下</div>
+<p class="hint" id="hint">按它，或者拖着转</p>
+<div class="bar" role="group" aria-label="拿法">
+  <span id="modes" style="display:flex">
+    <button type="button" data-mode="desk"><span>桌上</span></button>
+    <button type="button" data-mode="hand"><span>手里</span></button>
+  </span>
+  <button type="button" id="reset" aria-label="回到默认角度"><span>回正</span></button>
+</div>
+<div class="forms" id="forms" role="group" aria-label="换个物件"></div>
+<div class="looks" id="looks" role="group" aria-label="换个样子">
+  <button type="button" data-look="retro" aria-label="复古米色"><i style="background:#d9ccb0"></i></button>
+  <button type="button" data-look="jelly" aria-label="冰透果冻"><i style="background:#a9d6f2"></i></button>
+  <button type="button" data-look="candy" aria-label="亮面糖果"><i style="background:#e0352b"></i></button>
+</div>
+<button type="button" id="bgBtn" aria-label="换背景" aria-expanded="false" aria-controls="bgs"><span><i></i>背景</span></button>
+<div class="bgs" id="bgs" role="group" aria-label="背景">
+  <p id="bgCap">背景</p>
+  <div class="bgrow" id="bgRow"></div>
+</div>
+<script src="toy.js"></script>
+</body>
+</html>
