@@ -37,7 +37,14 @@ body {
   position: fixed; left: 0; right: 0; bottom: 14px; z-index: 2; height: 44px;
   display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
 }
+/* eight in a row do not fit a phone: the row scrolls sideways (and stays centred when it does fit) */
+.chips { -webkit-box-pack: start; -webkit-justify-content: flex-start; justify-content: flex-start; padding: 0 8px; box-sizing: border-box;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button:first-child { margin-left: auto; }
+.chips button:last-child { margin-right: auto; }
 .chips button {
+  -webkit-box-flex: 0; -webkit-flex: 0 0 auto; flex: 0 0 auto; white-space: nowrap;
   height: 44px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
   -webkit-appearance: none; appearance: none; outline: none; font: inherit;
 }
@@ -84,12 +91,20 @@ body.shot .snd, body.shot .left, body.shot .chips, body.shot .hint, body.shot .a
   <button type="button" data-knife="steel"><span>银刀片</span></button>
   <button type="button" data-knife="wide"><span>宽刀片</span></button>
   <button type="button" data-knife="peeler"><span>削皮刀</span></button>
+  <button type="button" data-knife="moon"><span>金月刀</span></button>
+  <button type="button" data-knife="beam"><span>光刃</span></button>
+  <button type="button" data-knife="feather"><span>羽毛</span></button>
+  <button type="button" data-knife="ice"><span>冰刃</span></button>
 </div>
 <div class="chips" id="chips" role="group" aria-label="换一种">
   <button type="button" data-item="coat"><span><i style="background:radial-gradient(circle,#f1e9cc 0,#f1e9cc 42%,#edbd22 46%)"></i>包衣皂</span></button>
   <button type="button" data-item="cream"><span><i style="background:#f3efe6"></i>奶白皂</span></button>
   <button type="button" data-item="silver"><span><i style="background:radial-gradient(circle,#f2a9b3 0,#f2a9b3 42%,#c9ccd0 46%)"></i>银皮皂</span></button>
   <button type="button" data-item="jelly"><span><i style="background:#6fcf8c"></i>水晶皂</span></button>
+  <button type="button" data-item="candy"><span><i style="background:conic-gradient(#f2546f,#f9a03c,#f9dc50,#6bcc76,#529af0,#9e70e0,#f2546f)"></i>彩虹糖皂</span></button>
+  <button type="button" data-item="lava"><span><i style="background:radial-gradient(circle,#ffb23a 0,#f2541a 42%,#1c1a1a 46%)"></i>熔岩皂</span></button>
+  <button type="button" data-item="galaxy"><span><i style="background:radial-gradient(circle at 35% 35%,#7a3fb0 0,#141240 60%)"></i>星空皂</span></button>
+  <button type="button" data-item="gold"><span><i style="background:radial-gradient(circle,#e9b949 0,#e9b949 42%,#f2efe6 46%)"></i>金芯皂</span></button>
 </div>
 <script src="toy.js"></script>
 </body>
