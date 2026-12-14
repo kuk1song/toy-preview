@@ -135,6 +135,7 @@ body.shot .cam, body.shot .campanel, body.shot .cammsg, body.shot .camcur, body.
     <div class="camview mirror" id="camview"><video id="camv" playsinline muted autoplay></video><canvas id="camo"></canvas></div>
     <div class="cambtns">
       <button type="button" id="camflip"><span>换摄像头</span></button>
+      <button type="button" id="camtwo" aria-pressed="true" aria-label="认一只手还是两只手"><span>双手</span></button>
       <button type="button" id="camcopy"><span>数据</span></button>
     </div>
   </div>
@@ -142,6 +143,7 @@ body.shot .cam, body.shot .campanel, body.shot .cammsg, body.shot .camcur, body.
 </div>
 <p class="cammsg" id="cammsg" role="status"></p>
 <div class="camcur" id="camcur"><i></i></div>
+<div class="camcur" id="camcur2"><i></i></div>
 <textarea class="camdiag" id="camdiag" readonly hidden aria-label="测量数据"></textarea>
 <script src="toy.js"></script>
 <script src="cam.js"></script>
