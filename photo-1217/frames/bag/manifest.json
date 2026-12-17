@@ -1,0 +1,48 @@
+{
+ "title": "巧克力球",
+ "frames": [
+  "01.webp",
+  "02.webp",
+  "03.webp",
+  "04.webp"
+ ],
+ "width": 720,
+ "height": 1080,
+ "focus": 0.5,
+ "bg": "#dab5a9",
+ "sound": {
+  "band": [
+   1800,
+   5200
+  ],
+  "body": 820,
+  "q": 1.2,
+  "snap": 1.2,
+  "crunch": 0.7,
+  "core": {
+   "band": [
+    1300,
+    5400
+   ],
+   "level": 1
+  }
+ },
+ "events": [
+  {
+   "cracks": 0,
+   "falls": 0
+  },
+  {
+   "cracks": 8,
+   "falls": 0
+  },
+  {
+   "cracks": 10,
+   "falls": 2
+  },
+  {
+   "cracks": 8,
+   "falls": 3
+  }
+ ]
+}

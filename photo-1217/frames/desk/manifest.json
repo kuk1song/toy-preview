@@ -1,0 +1,48 @@
+{
+ "title": "鹅蛋",
+ "frames": [
+  "01.webp",
+  "02.webp",
+  "03.webp",
+  "04.webp"
+ ],
+ "width": 720,
+ "height": 1080,
+ "focus": 0.5,
+ "bg": "#8995a4",
+ "sound": {
+  "band": [
+   2600,
+   7200
+  ],
+  "body": 950,
+  "q": 1.4,
+  "snap": 0.8,
+  "crunch": 0.6,
+  "core": {
+   "band": [
+    1400,
+    6000
+   ],
+   "level": 1
+  }
+ },
+ "events": [
+  {
+   "cracks": 0,
+   "falls": 0
+  },
+  {
+   "cracks": 8,
+   "falls": 0
+  },
+  {
+   "cracks": 10,
+   "falls": 2
+  },
+  {
+   "cracks": 8,
+   "falls": 3
+  }
+ ]
+}

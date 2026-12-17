@@ -1,0 +1,128 @@
+{
+ "title": "鹅蛋",
+ "frames": [
+  "f00.webp",
+  "f01.webp",
+  "f02.webp",
+  "f03.webp",
+  "f04.webp",
+  "f05.webp",
+  "f06.webp",
+  "f07.webp",
+  "f08.webp",
+  "f09.webp",
+  "f10.webp",
+  "f11.webp",
+  "f12.webp",
+  "f13.webp",
+  "f14.webp",
+  "f15.webp",
+  "f16.webp",
+  "f17.webp",
+  "f18.webp",
+  "f19.webp"
+ ],
+ "width": 720,
+ "height": 1280,
+ "focus": 0.443,
+ "bg": "#e3e6eb",
+ "sound": {
+  "band": [
+   2600,
+   7200
+  ],
+  "body": 950,
+  "q": 1.4,
+  "snap": 0.8,
+  "crunch": 0.6,
+  "core": {
+   "band": [
+    1400,
+    6000
+   ],
+   "level": 1
+  }
+ },
+ "events": [
+  {
+   "cracks": 0,
+   "falls": 0
+  },
+  {
+   "cracks": 0,
+   "falls": 0
+  },
+  {
+   "cracks": 14,
+   "falls": 0
+  },
+  {
+   "cracks": 10,
+   "falls": 0
+  },
+  {
+   "cracks": 8,
+   "falls": 0
+  },
+  {
+   "cracks": 6,
+   "falls": 0
+  },
+  {
+   "cracks": 7,
+   "falls": 1
+  },
+  {
+   "cracks": 5,
+   "falls": 0
+  },
+  {
+   "cracks": 7,
+   "falls": 4
+  },
+  {
+   "cracks": 5,
+   "falls": 1
+  },
+  {
+   "cracks": 2,
+   "falls": 5
+  },
+  {
+   "cracks": 0,
+   "falls": 1
+  },
+  {
+   "cracks": 0,
+   "falls": 5
+  },
+  {
+   "cracks": 0,
+   "falls": 4
+  },
+  {
+   "cracks": 1,
+   "falls": 0
+  },
+  {
+   "cracks": 1,
+   "falls": 4
+  },
+  {
+   "cracks": 3,
+   "falls": 5
+  },
+  {
+   "cracks": 8,
+   "falls": 3
+  },
+  {
+   "cracks": 3,
+   "falls": 1
+  },
+  {
+   "cracks": 2,
+   "falls": 5
+  }
+ ]
+}

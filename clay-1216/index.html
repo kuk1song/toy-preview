@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>脆皮捏捏 · 黏土款样稿</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #b4c0c9; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+#stage { position: fixed; left: 0; top: 0; right: 0; bottom: 0; touch-action: none; overflow: hidden; cursor: grab; }
+#cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.left {
+  position: fixed; top: 12px; right: 12px; z-index: 2; pointer-events: none;
+  padding: 4px 10px; border-radius: 12px; background: rgba(18, 14, 12, .22);
+  color: rgba(255, 255, 255, .9); font-size: 12px; line-height: 16px; letter-spacing: .5px; font-variant-numeric: tabular-nums;
+}
+.snd {
+  position: fixed; top: 2px; left: 4px; z-index: 2; height: 44px; margin: 0; padding: 0 8px; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+}
+.snd span {
+  display: block; padding: 4px 10px; border-radius: 12px; background: rgba(18, 14, 12, .22);
+  color: rgba(255, 255, 255, .9); font-size: 12px; line-height: 16px; letter-spacing: .5px;
+}
+.bagb { top: 40px; }
+.hint {
+  position: fixed; left: 0; right: 0; bottom: 78px; z-index: 2; margin: 0; pointer-events: none;
+  text-align: center; font-size: 13px; letter-spacing: 1px; color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45); transition: opacity .6s;
+}
+.hint.off { opacity: 0; }
+.chips {
+  position: fixed; left: 0; right: 0; bottom: 14px; z-index: 2; height: 44px;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+}
+.chips button {
+  height: 44px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+}
+.chips button span {
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+  padding: 5px 8px 5px 6px; border-radius: 14px; background: rgba(18, 14, 12, .24);
+  color: rgba(255, 255, 255, .8); font-size: 12px; line-height: 16px; letter-spacing: .5px; transition: background-color .25s, color .25s;
+}
+.chips button i { display: block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
+.chips button.on span { background: rgba(255, 255, 255, .9); color: #1d1a18; }
+.again {
+  position: fixed; left: 50%; bottom: 72px; z-index: 3; width: 128px; height: 44px; margin: 0 0 0 -64px; padding: 0; border: 0;
+  background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; outline: none; font: inherit;
+  opacity: 0; visibility: hidden; -webkit-transform: translateY(8px); transform: translateY(8px);
+  transition: opacity .35s, visibility 0s .35s, -webkit-transform .35s; transition: opacity .35s, visibility 0s .35s, transform .35s;
+}
+.again span {
+  display: block; margin: 4px 10px; padding: 9px 0; border-radius: 18px; background: rgba(255, 255, 255, .92); color: #1d1a18;
+  font-size: 14px; line-height: 18px; letter-spacing: 1px; box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+.again.on { opacity: 1; visibility: visible; -webkit-transform: none; transform: none; transition: opacity .35s, -webkit-transform .35s; transition: opacity .35s, transform .35s; }
+body.shot .bagb, body.shot .snd, body.shot .left, body.shot .chips, body.shot .hint, body.shot .again { visibility: hidden !important; opacity: 0 !important; }
+@supports (padding: env(safe-area-inset-bottom)) {
+  .chips { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .again { bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .hint { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .left { top: calc(10px + env(safe-area-inset-top)); }
+  .snd { top: env(safe-area-inset-top); }
+  .bagb { top: calc(38px + env(safe-area-inset-top)); }
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div class="left" id="left" aria-live="polite">还脆 100%</div>
+<button type="button" class="snd" id="snd" aria-label="换一种声音"><span>声音 蜡壳</span></button>
+<button type="button" class="snd bagb" id="bag" aria-label="装进袋子或拿出来"><span>装进袋子</span></button>
+<p class="hint" id="hint">按住它捏，拖旁边转着看</p>
+<button type="button" class="again" id="again"><span>再来一个</span></button>
+<div class="chips" id="chips" role="group" aria-label="换一个">
+  <button type="button" data-item="egg"><span><i style="background:#efe9dc"></i>鹅蛋</span></button>
+  <button type="button" data-item="mango"><span><i style="background:#f2b61f"></i>芒果块</span></button>
+  <button type="button" data-item="brick"><span><i style="background:#f4f1ea"></i>牛奶砖</span></button>
+  <button type="button" data-item="apple"><span><i style="background:#7fbf2e"></i>青苹果</span></button>
+  <button type="button" data-item="choc"><span><i style="background:#4a2a1a"></i>巧克力球</span></button>
+</div>
+<script src="toy.js"></script>
+</body>
+</html>

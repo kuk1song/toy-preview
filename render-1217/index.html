@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>脆皮捏捏 · 渲染版</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #dfe2e7; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+#stage { position: fixed; left: 0; top: 0; right: 0; bottom: 0; touch-action: none; overflow: hidden; cursor: pointer; }
+#cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.hint {
+  position: fixed; left: 0; right: 0; bottom: 84px; z-index: 2; margin: 0; pointer-events: none;
+  text-align: center; font-size: 14px; letter-spacing: 1px; color: rgba(40, 36, 34, .62);
+  transition: opacity .6s;
+}
+.hint.off { opacity: 0; }
+.again {
+  position: fixed; left: 50%; bottom: 40px; z-index: 3; width: 148px; height: 46px; margin-left: -74px;
+  border: 0; border-radius: 23px; padding: 0; background: rgba(32, 28, 26, .82); color: #fff;
+  font: inherit; font-size: 16px; letter-spacing: 2px; cursor: pointer;
+  -webkit-appearance: none; appearance: none; outline: none;
+  opacity: 0; visibility: hidden; -webkit-transform: translateY(8px); transform: translateY(8px);
+  -webkit-transition: opacity .3s, -webkit-transform .3s, visibility 0s .3s;
+  transition: opacity .3s, transform .3s, visibility 0s .3s;
+}
+.again.on {
+  opacity: 1; visibility: visible; -webkit-transform: translateY(0); transform: translateY(0);
+  -webkit-transition: opacity .3s, -webkit-transform .3s; transition: opacity .3s, transform .3s;
+}
+.msg {
+  position: fixed; left: 24px; right: 24px; top: 40%; z-index: 4; margin: 0; display: none;
+  text-align: center; font-size: 14px; color: rgba(40, 36, 34, .8);
+}
+.msg.on { display: block; }
+@supports (padding: env(safe-area-inset-bottom)) {
+  .again { bottom: calc(36px + env(safe-area-inset-bottom)); }
+  .hint { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<p class="hint" id="hint">按下去，按住不放会一直捏</p>
+<button type="button" class="again" id="again">再来一个</button>
+<p class="msg" id="msg"></p>
+<script src="toy.js"></script>
+</body>
+</html>
